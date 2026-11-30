@@ -6,6 +6,12 @@
 
 <ion-content>
 
+  <ion-refresher slot="fixed" (ionRefresh)="recargar($event)">
+  <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-searchbar placeholder="Buscar empleado..." (ionInput)="buscar($event)"></ion-searchbar>
+
   <ion-spinner *ngIf="cargando"></ion-spinner>
 
   <p *ngIf="error">{{ error }}</p>

@@ -2,7 +2,8 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
-  IonList, IonItem, IonAvatar, IonLabel, IonSpinner
+  IonList, IonItem, IonAvatar, IonLabel, IonSpinner,
+  IonSearchbar, IonRefresher, IonRefresherContent
 } from '@ionic/angular';
 import { EmpleadoService } from '../services/empleado.service';
 import { User, UserResponse } from '../models/user.interface';
@@ -14,7 +15,8 @@ import { User, UserResponse } from '../models/user.interface';
   imports: [
     NgFor, NgIf,
     IonHeader, IonToolbar, IonTitle, IonContent,
-    IonList, IonItem, IonAvatar, IonLabel, IonSpinner
+    IonList, IonItem, IonAvatar, IonLabel, IonSpinner,
+    IonSearchbar, IonRefresher, IonRefresherContent
   ],
 })
 export class Tab1Page implements OnInit {
@@ -28,8 +30,6 @@ export class Tab1Page implements OnInit {
   private cdr: ChangeDetectorRef
 ) {}
 
-  
-
 ngOnInit(): void {
   this.empleadoService.getEmpleados().subscribe({
     next: (respuesta: UserResponse) => {
@@ -42,6 +42,40 @@ ngOnInit(): void {
       this.cargando = false;
       this.cdr.markForCheck();
       console.error('Error al cargar empleados:', err);
+    }
+  });
+}
+
+buscar(event: any): void {
+  const texto = event.target.value || '';
+  if (texto.length > 0) {
+    this.cargando = true;
+    this.empleadoService.buscarEmpleados(texto).subscribe({
+      next: (respuesta: UserResponse) => {
+        this.empleados = respuesta.users;
+        this.cargando = false;
+        this.cdr.markForCheck();
+      },
+      error: (err: any) => {
+        this.error = 'Error en la búsqueda';
+        this.cargando = false;
+        this.cdr.markForCheck();
+      }
+    });
+  } else {
+    this.ngOnInit();
+  }
+}
+recargar(event: any): void {
+  this.empleadoService.getEmpleados().subscribe({
+    next: (respuesta: UserResponse) => {
+      this.empleados = respuesta.users;
+      event.target.complete();
+      this.cdr.markForCheck();
+    },
+    error: (err: any) => {
+      event.target.complete();
+      this.cdr.markForCheck();
     }
   });
 }

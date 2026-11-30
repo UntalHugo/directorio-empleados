@@ -16,4 +16,7 @@ export class EmpleadoService {
   getEmpleados(): Observable<UserResponse> {
     return this.http.get<UserResponse>(`${this.apiUrl}/users`);
   }
+  buscarEmpleados(texto: string): Observable<UserResponse> {
+  return this.http.get<UserResponse>(`${this.apiUrl}/users/search?q=${texto}`);
+}
 }

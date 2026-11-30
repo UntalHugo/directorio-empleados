@@ -1,15 +1,26 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Empleados</ion-title>
+    <ion-title>Empleados</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Empleados</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
 
-  <app-explore-container name="Empleados page"></app-explore-container>
+  <ion-spinner *ngIf="cargando"></ion-spinner>
+
+  <p *ngIf="error">{{ error }}</p>
+
+  <ion-list *ngIf="!cargando && !error">
+    <ion-item *ngFor="let empleado of empleados">
+      <ion-avatar slot="start">
+        <img [src]="empleado.image" [alt]="empleado.firstName" />
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ empleado.firstName }} {{ empleado.lastName }}</h2>
+        <p>{{ empleado.company.title }} — {{ empleado.company.department }}</p>
+        <p>{{ empleado.email }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
 </ion-content>

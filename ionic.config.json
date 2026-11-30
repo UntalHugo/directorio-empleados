@@ -1,0 +1,7 @@
+{
+  "name": "directorio_empleados",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

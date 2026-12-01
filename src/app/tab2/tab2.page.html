@@ -1,15 +1,33 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title> Departamentos </ion-title>
+    <ion-button *ngIf="departamentoSeleccionado" fill="clear" slot="start" (click)="volver()">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title>{{ departamentoSeleccionado || 'Departamentos' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Departamentos</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
 
-  <app-explore-container name="Departamentos page"></app-explore-container>
+  <ion-spinner *ngIf="cargando"></ion-spinner>
+
+  <ion-list *ngIf="!cargando && !departamentoSeleccionado">
+    <ion-item *ngFor="let depto of departamentos" (click)="verDepartamento(depto)">
+      <ion-label>{{ depto }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list *ngIf="!cargando && departamentoSeleccionado">
+    <ion-item *ngFor="let empleado of empleados">
+      <ion-avatar slot="start">
+        <img [src]="empleado.image" [alt]="empleado.firstName" />
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ empleado.firstName }} {{ empleado.lastName }}</h2>
+        <p>{{ empleado.company.title }}</p>
+        <p>{{ empleado.email }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
 </ion-content>

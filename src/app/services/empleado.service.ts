@@ -19,4 +19,11 @@ export class EmpleadoService {
   buscarEmpleados(texto: string): Observable<UserResponse> {
   return this.http.get<UserResponse>(`${this.apiUrl}/users/search?q=${texto}`);
 }
+getTodosEmpleados(): Observable<UserResponse> {
+  return this.http.get<UserResponse>(`${this.apiUrl}/users?limit=0`);
+}
+
+filtrarPorDepartamento(departamento: string): Observable<UserResponse> {
+  return this.http.get<UserResponse>(`${this.apiUrl}/users/filter?key=company.department&value=${departamento}`);
+}
 }

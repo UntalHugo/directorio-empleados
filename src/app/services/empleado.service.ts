@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { UserResponse } from '../models/user.interface';
+import { User,UserResponse } from '../models/user.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -25,5 +25,22 @@ getTodosEmpleados(): Observable<UserResponse> {
 
 filtrarPorDepartamento(departamento: string): Observable<UserResponse> {
   return this.http.get<UserResponse>(`${this.apiUrl}/users/filter?key=company.department&value=${departamento}`);
+}
+private favoritos: User[] = [];
+
+getFavoritos(): User[] {
+  return this.favoritos;
+}
+
+esFavorito(id: number): boolean {
+  return this.favoritos.some(f => f.id === id);
+}
+
+toggleFavorito(empleado: User): void {
+  if (this.esFavorito(empleado.id)) {
+    this.favoritos = this.favoritos.filter(f => f.id !== empleado.id);
+  } else {
+    this.favoritos.push(empleado);
+  }
 }
 }

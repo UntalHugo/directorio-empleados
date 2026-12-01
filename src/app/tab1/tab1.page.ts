@@ -3,7 +3,8 @@ import { NgFor, NgIf } from '@angular/common';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonList, IonItem, IonAvatar, IonLabel, IonSpinner,
-  IonSearchbar, IonRefresher, IonRefresherContent
+  IonSearchbar, IonRefresher, IonRefresherContent,
+  IonItemSliding, IonItemOptions, IonItemOption
 } from '@ionic/angular';
 import { EmpleadoService } from '../services/empleado.service';
 import { User, UserResponse } from '../models/user.interface';
@@ -16,7 +17,8 @@ import { User, UserResponse } from '../models/user.interface';
     NgFor, NgIf,
     IonHeader, IonToolbar, IonTitle, IonContent,
     IonList, IonItem, IonAvatar, IonLabel, IonSpinner,
-    IonSearchbar, IonRefresher, IonRefresherContent
+    IonSearchbar, IonRefresher, IonRefresherContent,
+    IonItemSliding, IonItemOptions, IonItemOption
   ],
 })
 export class Tab1Page implements OnInit {
@@ -78,5 +80,12 @@ recargar(event: any): void {
       this.cdr.markForCheck();
     }
   });
+}
+agregarFavorito(empleado: User): void {
+  this.empleadoService.toggleFavorito(empleado);
+}
+
+esFavorito(id: number): boolean {
+  return this.empleadoService.esFavorito(id);
 }
 }

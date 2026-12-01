@@ -16,8 +16,9 @@
 
   <p *ngIf="error">{{ error }}</p>
 
-  <ion-list *ngIf="!cargando && !error">
-    <ion-item *ngFor="let empleado of empleados">
+<ion-list *ngIf="!cargando && !error">
+  <ion-item-sliding *ngFor="let empleado of empleados">
+    <ion-item>
       <ion-avatar slot="start">
         <img [src]="empleado.image" [alt]="empleado.firstName" />
       </ion-avatar>
@@ -27,6 +28,12 @@
         <p>{{ empleado.email }}</p>
       </ion-label>
     </ion-item>
-  </ion-list>
+    <ion-item-options side="end">
+      <ion-item-option (click)="agregarFavorito(empleado)" [color]="esFavorito(empleado.id) ? 'danger' : 'warning'">
+        {{ esFavorito(empleado.id) ? 'Quitar' : 'Favorito' }}
+      </ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+</ion-list>
 
 </ion-content>

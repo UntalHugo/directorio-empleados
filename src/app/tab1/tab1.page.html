@@ -18,7 +18,7 @@
 
 <ion-list *ngIf="!cargando && !error">
   <ion-item-sliding *ngFor="let empleado of empleados">
-    <ion-item>
+    <ion-item (click)="verDetalle(empleado)">
       <ion-avatar slot="start">
         <img [src]="empleado.image" [alt]="empleado.firstName" />
       </ion-avatar>

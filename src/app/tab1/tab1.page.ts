@@ -1,3 +1,5 @@
+import { ModalController } from '@ionic/angular';
+import { EmpleadoDetalleComponent } from '../components/empleado-detalle.component';
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import {
@@ -29,7 +31,8 @@ export class Tab1Page implements OnInit {
 
  constructor(
   private empleadoService: EmpleadoService,
-  private cdr: ChangeDetectorRef
+  private cdr: ChangeDetectorRef,
+  private modalCtrl: ModalController
 ) {}
 
 ngOnInit(): void {
@@ -46,6 +49,14 @@ ngOnInit(): void {
       console.error('Error al cargar empleados:', err);
     }
   });
+}
+
+async verDetalle(empleado: User): Promise<void> {
+  const modal = await this.modalCtrl.create({
+    component: EmpleadoDetalleComponent,
+    componentProps: { empleado }
+  });
+  await modal.present();
 }
 
 buscar(event: any): void {

@@ -9,12 +9,14 @@
 
 <ion-content>
 
-  <ion-spinner *ngIf="cargando"></ion-spinner>
+  <div *ngIf="cargando" style="display: flex; justify-content: center; padding: 2rem;">
+  <ion-spinner></ion-spinner>
+  </div>
 
   <ion-list *ngIf="!cargando && !departamentoSeleccionado">
-    <ion-item *ngFor="let depto of departamentos" (click)="verDepartamento(depto)">
-      <ion-label>{{ depto }}</ion-label>
-    </ion-item>
+    <ion-item *ngFor="let depto of departamentos" (click)="verDepartamento(depto)" button detail>
+    <ion-label>{{ depto }}</ion-label>
+  </ion-item>
   </ion-list>
 
   <ion-list *ngIf="!cargando && departamentoSeleccionado">

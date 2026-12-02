@@ -12,9 +12,13 @@
 
   <ion-searchbar placeholder="Buscar empleado..." (ionInput)="buscar($event)"></ion-searchbar>
 
-  <ion-spinner *ngIf="cargando"></ion-spinner>
+  <div *ngIf="cargando" style="display: flex; justify-content: center; padding: 2rem;">
+  <ion-spinner></ion-spinner>
+  </div>
 
-  <p *ngIf="error">{{ error }}</p>
+  <div *ngIf="error" style="text-align: center; padding: 2rem; color: var(--ion-color-danger);">
+  <p>{{ error }}</p>
+</div>
 
 <ion-list *ngIf="!cargando && !error">
   <ion-item-sliding *ngFor="let empleado of empleados">

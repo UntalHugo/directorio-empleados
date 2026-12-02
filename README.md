@@ -35,3 +35,17 @@ API REST publica que provee datos ficticios de usuarios con nombre, email, telef
 - Angular 21
 - TypeScript
 - DummyJSON API
+
+## Capturas de pantalla
+
+### Pestana Empleados
+![Empleados](./src/assets/screenshots/tab1.png)
+
+### Pestana Departamentos
+![Departamentos](./src/assets/screenshots/tab2.png)
+
+### Pestana Favoritos
+![Favoritos](./src/assets/screenshots/tab3.png)
+
+### Detalle del empleado
+![Modal detalle](./src/assets/screenshots/modal.png)

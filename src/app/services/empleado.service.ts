@@ -26,7 +26,7 @@ getTodosEmpleados(): Observable<UserResponse> {
 filtrarPorDepartamento(departamento: string): Observable<UserResponse> {
   return this.http.get<UserResponse>(`${this.apiUrl}/users/filter?key=company.department&value=${departamento}`);
 }
-private favoritos: User[] = [];
+private favoritos: User[] = this.cargarFavoritos();
 
 getFavoritos(): User[] {
   return this.favoritos;
@@ -42,5 +42,14 @@ toggleFavorito(empleado: User): void {
   } else {
     this.favoritos.push(empleado);
   }
+  this.guardarFavoritos();
+}
+private guardarFavoritos(): void {
+  localStorage.setItem('favoritos', JSON.stringify(this.favoritos));
+}
+
+private cargarFavoritos(): User[] {
+  const datos = localStorage.getItem('favoritos');
+  return datos ? JSON.parse(datos) : [];
 }
 }

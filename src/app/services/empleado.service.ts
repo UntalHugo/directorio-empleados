@@ -36,13 +36,16 @@ esFavorito(id: number): boolean {
   return this.favoritos.some(f => f.id === id);
 }
 
-toggleFavorito(empleado: User): void {
+toggleFavorito(empleado: User): boolean {
   if (this.esFavorito(empleado.id)) {
     this.favoritos = this.favoritos.filter(f => f.id !== empleado.id);
+    this.guardarFavoritos();
+    return false;
   } else {
     this.favoritos.push(empleado);
+    this.guardarFavoritos();
+    return true;
   }
-  this.guardarFavoritos();
 }
 private guardarFavoritos(): void {
   localStorage.setItem('favoritos', JSON.stringify(this.favoritos));

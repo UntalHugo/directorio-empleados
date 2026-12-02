@@ -25,6 +25,7 @@ export class Tab2Page implements OnInit {
 
   departamentos: string[] = [];
   empleados: User[] = [];
+  conteo: { [key: string]: number } = {};
   departamentoSeleccionado: string = '';
   cargando: boolean = true;
 
@@ -40,6 +41,9 @@ export class Tab2Page implements OnInit {
       next: (respuesta: UserResponse) => {
         const todos = respuesta.users.map(u => u.company.department);
         this.departamentos = [...new Set(todos)].sort();
+        todos.forEach(d => {
+          this.conteo[d] = (this.conteo[d] || 0) + 1;
+        });
         this.cargando = false;
         this.cdr.markForCheck();
       },

@@ -18,11 +18,11 @@
 
   <div *ngIf="error" style="text-align: center; padding: 2rem; color: var(--ion-color-danger);">
   <p>{{ error }}</p>
-</div>
+  </div>
 
 <ion-list *ngIf="!cargando && !error">
   <ion-item-sliding *ngFor="let empleado of empleados">
-    <ion-item (click)="verDetalle(empleado)">
+    <ion-item (click)="verDetalle(empleado)" button detail>
       <ion-avatar slot="start">
         <img [src]="empleado.image" [alt]="empleado.firstName" />
       </ion-avatar>
@@ -39,5 +39,9 @@
     </ion-item-options>
   </ion-item-sliding>
 </ion-list>
+
+<div *ngIf="!cargando && !error && empleados.length === 0" style="text-align: center; padding: 2rem; color: gray;">
+  <p>No se encontraron empleados.</p>
+</div>
 
 </ion-content>

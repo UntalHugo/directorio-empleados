@@ -15,12 +15,13 @@
 
   <ion-list *ngIf="!cargando && !departamentoSeleccionado">
     <ion-item *ngFor="let depto of departamentos" (click)="verDepartamento(depto)" button detail>
-    <ion-label>{{ depto }}</ion-label>
-  </ion-item>
+      <ion-label>{{ depto }}</ion-label>
+      <span style="color: gray; font-size: 0.9rem;">{{ conteo[depto] }}</span>
+    </ion-item>
   </ion-list>
 
   <ion-list *ngIf="!cargando && departamentoSeleccionado">
-    <ion-item *ngFor="let empleado of empleados">
+    <ion-item *ngFor="let empleado of empleados" button>
       <ion-avatar slot="start">
         <img [src]="empleado.image" [alt]="empleado.firstName" />
       </ion-avatar>

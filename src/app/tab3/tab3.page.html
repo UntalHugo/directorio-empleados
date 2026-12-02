@@ -6,9 +6,10 @@
 
 <ion-content>
 
-  <p *ngIf="favoritos.length === 0" style="text-align: center; margin-top: 2rem; color: gray;">
-    No tenés empleados favoritos todavía. Deslizá un empleado en la pestaña Empleados para agregarlo.
-  </p>
+<div *ngIf="favoritos.length === 0" style="text-align: center; padding: 3rem; color: gray;">
+  <p>No tenés empleados favoritos todavía.</p>
+  <p style="font-size: 0.85rem;">Deslizá un empleado en la pestaña Empleados para agregarlo.</p>
+</div>
 
   <ion-list *ngIf="favoritos.length > 0">
     <ion-item-sliding *ngFor="let empleado of favoritos">
